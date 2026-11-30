@@ -1,0 +1,55 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:             log_carbon   R-squared:                       0.348
+Model:                            OLS   Adj. R-squared:                  0.341
+Method:                 Least Squares   F-statistic:                     60.71
+Date:                Mon, 30 Nov 2026   Prob (F-statistic):          9.16e-262
+Time:                        04:41:21   Log-Likelihood:                -3422.6
+No. Observations:                2743   AIC:                             6903.
+Df Residuals:                    2714   BIC:                             7075.
+Df Model:                          28                                         
+Covariance Type:                  HC3                                         
+=============================================================================================================================
+                                                                coef    std err          z      P>|z|      [0.025      0.975]
+-----------------------------------------------------------------------------------------------------------------------------
+Intercept                                                     2.6719      1.130      2.364      0.018       0.456       4.887
+C(Biome)[T.Boreal Forest]                                     2.8179      1.183      2.381      0.017       0.498       5.137
+C(Biome)[T.Cropland]                                          0.7094      1.131      0.627      0.531      -1.508       2.927
+C(Biome)[T.Desert]                                           -0.1867      1.149     -0.163      0.871      -2.438       2.064
+C(Biome)[T.Glacier]                                          -0.3577      1.278     -0.280      0.780      -2.862       2.146
+C(Biome)[T.Grassland]                                         1.5425      1.134      1.360      0.174      -0.680       3.765
+C(Biome)[T.Natural Wetland]                                   2.5199      1.165      2.162      0.031       0.236       4.804
+C(Biome)[T.Not mentioned]                                     0.0032      0.003      0.988      0.323      -0.003       0.010
+C(Biome)[T.Pasture]                                           1.7648      1.141      1.547      0.122      -0.472       4.001
+C(Biome)[T.Savanna]                                           0.6130      1.141      0.537      0.591      -1.624       2.850
+C(Biome)[T.Shrub]                                             3.1193      1.401      2.227      0.026       0.374       5.865
+C(Biome)[T.Temperate Broadleaf Forest]                        2.0223      1.136      1.780      0.075      -0.205       4.249
+C(Biome)[T.Temperate Coniferous Forest]                       1.9007      1.138      1.670      0.095      -0.330       4.131
+C(Biome)[T.Tropical/Subtropical Forest]                       1.2069      1.140      1.059      0.290      -1.028       3.442
+C(Biome)[T.Tundra]                                            5.2411      1.174      4.463      0.000       2.940       7.543
+Depth_midpoint_cm                                             0.0502      0.121      0.415      0.678      -0.187       0.287
+C(Biome)[T.Boreal Forest]:Depth_midpoint_cm                  -0.2407      0.127     -1.892      0.058      -0.490       0.009
+C(Biome)[T.Cropland]:Depth_midpoint_cm                       -0.0844      0.121     -0.697      0.486      -0.322       0.153
+C(Biome)[T.Desert]:Depth_midpoint_cm                         -0.0864      0.121     -0.711      0.477      -0.324       0.152
+C(Biome)[T.Glacier]:Depth_midpoint_cm                         0.7354      0.456      1.611      0.107      -0.159       1.630
+C(Biome)[T.Grassland]:Depth_midpoint_cm                      -0.1112      0.121     -0.916      0.360      -0.349       0.127
+C(Biome)[T.Natural Wetland]:Depth_midpoint_cm                -0.1192      0.126     -0.947      0.344      -0.366       0.128
+C(Biome)[T.Not mentioned]:Depth_midpoint_cm                   0.0320      0.032      0.988      0.323      -0.031       0.095
+C(Biome)[T.Pasture]:Depth_midpoint_cm                        -0.1247      0.124     -1.005      0.315      -0.368       0.118
+C(Biome)[T.Savanna]:Depth_midpoint_cm                        -0.0594      0.121     -0.489      0.625      -0.297       0.179
+C(Biome)[T.Shrub]:Depth_midpoint_cm                          -0.4078      0.164     -2.486      0.013      -0.729      -0.086
+C(Biome)[T.Temperate Broadleaf Forest]:Depth_midpoint_cm     -0.1635      0.122     -1.342      0.180      -0.402       0.075
+C(Biome)[T.Temperate Coniferous Forest]:Depth_midpoint_cm    -0.2033      0.122     -1.666      0.096      -0.442       0.036
+C(Biome)[T.Tropical/Subtropical Forest]:Depth_midpoint_cm    -0.1024      0.122     -0.840      0.401      -0.341       0.137
+C(Biome)[T.Tundra]:Depth_midpoint_cm                         -0.6035      0.146     -4.136      0.000      -0.889      -0.318
+==============================================================================
+Omnibus:                      114.684   Durbin-Watson:                   0.749
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):              290.963
+Skew:                           0.202   Prob(JB):                     6.58e-64
+Kurtosis:                       4.543   Cond. No.                     1.21e+16
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+[2] The smallest eigenvalue is 2.01e-27. This might indicate that there are
+strong multicollinearity problems or that the design matrix is singular.

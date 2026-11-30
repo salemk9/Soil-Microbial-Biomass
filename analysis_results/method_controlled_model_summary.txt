@@ -1,0 +1,76 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:             log_carbon   R-squared:                       0.371
+Model:                            OLS   Adj. R-squared:                  0.360
+Method:                 Least Squares   F-statistic:                     59.68
+Date:                Mon, 30 Nov 2026   Prob (F-statistic):               0.00
+Time:                        04:41:21   Log-Likelihood:                -3372.2
+No. Observations:                2743   AIC:                             6844.
+Df Residuals:                    2693   BIC:                             7140.
+Df Model:                          49                                         
+Covariance Type:                  HC3                                         
+=============================================================================================================================================================================
+                                                                                                                coef    std err          z      P>|z|      [0.025      0.975]
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Intercept                                                                                                     1.8120      0.593      3.057      0.002       0.650       2.974
+C(Biome)[T.Boreal Forest]                                                                                     2.4757      0.675      3.666      0.000       1.152       3.799
+C(Biome)[T.Cropland]                                                                                          0.3190      0.585      0.546      0.585      -0.827       1.465
+C(Biome)[T.Desert]                                                                                           -0.6106      0.627     -0.974      0.330      -1.839       0.618
+C(Biome)[T.Glacier]                                                                                          -0.6523      0.837     -0.780      0.436      -2.292       0.987
+C(Biome)[T.Grassland]                                                                                         1.1677      0.593      1.971      0.049       0.006       2.329
+C(Biome)[T.Natural Wetland]                                                                                   2.1247      0.652      3.257      0.001       0.846       3.403
+C(Biome)[T.Not mentioned]                                                                                     0.0043      0.004      1.189      0.234      -0.003       0.011
+C(Biome)[T.Pasture]                                                                                           1.5959      0.606      2.633      0.008       0.408       2.784
+C(Biome)[T.Savanna]                                                                                           0.2358      0.606      0.389      0.697      -0.951       1.423
+C(Biome)[T.Shrub]                                                                                             3.0368      1.025      2.964      0.003       1.029       5.045
+C(Biome)[T.Temperate Broadleaf Forest]                                                                        1.6192      0.597      2.711      0.007       0.448       2.790
+C(Biome)[T.Temperate Coniferous Forest]                                                                       1.5224      0.602      2.529      0.011       0.342       2.702
+C(Biome)[T.Tropical/Subtropical Forest]                                                                       0.9139      0.602      1.517      0.129      -0.267       2.094
+C(Biome)[T.Tundra]                                                                                            5.2136      0.665      7.840      0.000       3.910       6.517
+C(Method)[T.FE]                                                                                               1.2240      0.094     13.047      0.000       1.040       1.408
+C(Method)[T.FE and SIR]                                                                                       1.4669      0.401      3.656      0.000       0.681       2.253
+C(Method)[T.FE for microbial biomass C and FI for microbial biomass N]                                        1.4007      0.110     12.685      0.000       1.184       1.617
+C(Method)[T.FE, FI, and SIR]                                                                                  1.3695      0.130     10.533      0.000       1.115       1.624
+C(Method)[T.FI]                                                                                               1.3405      0.099     13.573      0.000       1.147       1.534
+C(Method)[T.FI and ATP]                                                                                       1.8971      0.154     12.352      0.000       1.596       2.198
+C(Method)[T.FI and FE]                                                                                        0.4016      0.143      2.813      0.005       0.122       0.681
+C(Method)[T.FI and SIR]                                                                                       1.4881      0.128     11.669      0.000       1.238       1.738
+C(Method)[T.FI for microbial C, FE for microbial N and P]                                                     1.2740      0.172      7.395      0.000       0.936       1.612
+C(Method)[T.Microwaved soil extraction]                                                                       0.4777      0.110      4.351      0.000       0.263       0.693
+C(Method)[T.Not mentioned]                                                                                    1.6608      1.492      1.113      0.266      -1.264       4.585
+C(Method)[T.PLFA]                                                                                             1.8372      0.170     10.814      0.000       1.504       2.170
+C(Method)[T.SIR]                                                                                              1.1544      0.109     10.631      0.000       0.942       1.367
+C(Method)[T.SIR and FE]                                                                                       0.5827      0.315      1.851      0.064      -0.034       1.200
+C(Method)[T.SIR and FI]                                                                                       1.1476      0.237      4.836      0.000       0.683       1.613
+C(Method)[T.SIR and FI for microbial biomass C, FI for microbial biomass N and P]                             1.4796      0.334      4.432      0.000       0.825       2.134
+C(Method)[T.SIR and Inhibitor method]                                                                         1.2260      0.211      5.798      0.000       0.812       1.640
+C(Method)[T.SIR for microbial C FE for microbial P]                                                           1.4745      0.125     11.774      0.000       1.229       1.720
+C(Method)[T.SIR for soil microbial biomass C, FE for soil microbial biomass N]                                0.6893      0.389      1.772      0.076      -0.073       1.452
+C(Method)[T.both FE and SIR were used in measurement, yet only FE results were retrieved in this dataset]     0.9595      0.270      3.550      0.000       0.430       1.489
+C(Method)[T.irridiation and incubation]                                                                       0.3386      0.171      1.976      0.048       0.003       0.675
+Depth_midpoint_cm                                                                                             0.0151      0.076      0.198      0.843      -0.134       0.164
+C(Biome)[T.Boreal Forest]:Depth_midpoint_cm                                                                  -0.1760      0.083     -2.127      0.033      -0.338      -0.014
+C(Biome)[T.Cropland]:Depth_midpoint_cm                                                                       -0.0497      0.076     -0.654      0.513      -0.199       0.099
+C(Biome)[T.Desert]:Depth_midpoint_cm                                                                         -0.0500      0.077     -0.649      0.516      -0.201       0.101
+C(Biome)[T.Glacier]:Depth_midpoint_cm                                                                         0.7705      0.447      1.725      0.085      -0.105       1.646
+C(Biome)[T.Grassland]:Depth_midpoint_cm                                                                      -0.0752      0.077     -0.975      0.329      -0.226       0.076
+C(Biome)[T.Natural Wetland]:Depth_midpoint_cm                                                                -0.0889      0.085     -1.052      0.293      -0.255       0.077
+C(Biome)[T.Not mentioned]:Depth_midpoint_cm                                                                   0.0426      0.036      1.189      0.234      -0.028       0.113
+C(Biome)[T.Pasture]:Depth_midpoint_cm                                                                        -0.1066      0.082     -1.306      0.192      -0.266       0.053
+C(Biome)[T.Savanna]:Depth_midpoint_cm                                                                        -0.0234      0.077     -0.304      0.761      -0.174       0.127
+C(Biome)[T.Shrub]:Depth_midpoint_cm                                                                          -0.4114      0.137     -2.999      0.003      -0.680      -0.143
+C(Biome)[T.Temperate Broadleaf Forest]:Depth_midpoint_cm                                                     -0.1256      0.078     -1.620      0.105      -0.277       0.026
+C(Biome)[T.Temperate Coniferous Forest]:Depth_midpoint_cm                                                    -0.1665      0.078     -2.138      0.033      -0.319      -0.014
+C(Biome)[T.Tropical/Subtropical Forest]:Depth_midpoint_cm                                                    -0.0709      0.078     -0.915      0.360      -0.223       0.081
+C(Biome)[T.Tundra]:Depth_midpoint_cm                                                                         -0.6357      0.111     -5.722      0.000      -0.853      -0.418
+==============================================================================
+Omnibus:                      128.184   Durbin-Watson:                   0.776
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):              343.499
+Skew:                           0.221   Prob(JB):                     2.57e-75
+Kurtosis:                       4.676   Cond. No.                     1.21e+16
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+[2] The smallest eigenvalue is 2.02e-27. This might indicate that there are
+strong multicollinearity problems or that the design matrix is singular.

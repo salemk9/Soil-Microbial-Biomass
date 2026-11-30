@@ -1,0 +1,31 @@
+,coefficient
+Intercept,2.671862445997536
+C(Biome)[T.Boreal Forest],2.817867606193082
+C(Biome)[T.Cropland],0.709362005424794
+C(Biome)[T.Desert],-0.18668588617045992
+C(Biome)[T.Glacier],-0.35767217380867194
+C(Biome)[T.Grassland],1.5425346761447227
+C(Biome)[T.Natural Wetland],2.519872079280584
+C(Biome)[T.Not mentioned],0.0031984901168326785
+C(Biome)[T.Pasture],1.7648387837674955
+C(Biome)[T.Savanna],0.6129804907575842
+C(Biome)[T.Shrub],3.119269461936145
+C(Biome)[T.Temperate Broadleaf Forest],2.02226293275022
+C(Biome)[T.Temperate Coniferous Forest],1.900735173302695
+C(Biome)[T.Tropical/Subtropical Forest],1.2069014802125835
+C(Biome)[T.Tundra],5.24113668726935
+Depth_midpoint_cm,0.0501884115447191
+C(Biome)[T.Boreal Forest]:Depth_midpoint_cm,-0.24067934876312633
+C(Biome)[T.Cropland]:Depth_midpoint_cm,-0.08436267167138654
+C(Biome)[T.Desert]:Depth_midpoint_cm,-0.08635561403462502
+C(Biome)[T.Glacier]:Depth_midpoint_cm,0.7353799599065365
+C(Biome)[T.Grassland]:Depth_midpoint_cm,-0.11124886505750736
+C(Biome)[T.Natural Wetland]:Depth_midpoint_cm,-0.11920849940031805
+C(Biome)[T.Not mentioned]:Depth_midpoint_cm,0.031984901168902846
+C(Biome)[T.Pasture]:Depth_midpoint_cm,-0.12466427287580624
+C(Biome)[T.Savanna]:Depth_midpoint_cm,-0.059377456512866175
+C(Biome)[T.Shrub]:Depth_midpoint_cm,-0.40781015867599785
+C(Biome)[T.Temperate Broadleaf Forest]:Depth_midpoint_cm,-0.16345623040110896
+C(Biome)[T.Temperate Coniferous Forest]:Depth_midpoint_cm,-0.20325772660740893
+C(Biome)[T.Tropical/Subtropical Forest]:Depth_midpoint_cm,-0.10235586344800515
+C(Biome)[T.Tundra]:Depth_midpoint_cm,-0.6034907188067988
