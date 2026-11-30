@@ -1,0 +1,38 @@
+Soil microbial biomass data-cleaning report
+=============================================
+Input file: data/Soil_Microbial_Biomass_C_N_P_spatial (1).csv
+Output file: data/soil_microbial_biomass_c_n_p_spatial_cleaned.csv
+Original rows: 3423
+Original columns: 23
+Output rows: 2743
+Output columns: 30
+Exact duplicate rows removed: 3
+Rows missing required analysis fields removed: 677
+Required analysis fields: Soil_microbial_biomass_carbon, Biome, Depth_midpoint_cm, Method
+
+Missing values by column:
+  Elevation_lower_m: 2648
+  Elevation_midpoint_m: 2648
+  Elevation_upper_m: 2648
+  Total_organic_phosphorus: 2291
+  Soil_microbial_biomass_phosphorus: 2139
+  Elevation_raw: 2116
+  MAT: 1865
+  MAP: 1798
+  Soil_microbial_biomass_nitrogen: 1653
+  Date_parsed: 1475
+  Geographical_coordinate: 1354
+  Note: 1299
+  pH: 997
+  Total_nitrogen: 941
+  Date: 796
+  Vegetation: 577
+  Soil_organic_carbon: 308
+  Longitude: 159
+  Latitude: 157
+  Reference_number: 121
+  Upper_depth: 1
+  Lower_depth: 1
+
+Rows missing optional fields were retained.
+Review the cleaning choices with Dr. Xu before statistical analysis.
