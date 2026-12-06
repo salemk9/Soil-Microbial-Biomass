@@ -132,10 +132,10 @@ def save_plots(df: pd.DataFrame, output_dir: Path) -> None:
 
     # 1. Distribution of carbon by biome.
     plt.figure(figsize=(13, 7))
-    sns.boxplot(data=df, x=BIOME, y="log_carbon", order=biome_order)
+    sns.boxplot(data=df, x=BIOME, y=CARBON, order=biome_order)
     plt.xticks(rotation=45, ha="right")
     plt.xlabel("Biome")
-    plt.ylabel("log(1 + microbial biomass carbon)")
+    plt.ylabel("Soil microbial biomass carbon (mmol kg⁻¹)")
     plt.title("Soil Microbial Biomass Carbon by Biome")
     plt.tight_layout()
     plt.savefig(output_dir / "carbon_by_biome.png", dpi=300)
@@ -158,30 +158,26 @@ def save_plots(df: pd.DataFrame, output_dir: Path) -> None:
     plt.savefig(output_dir / "carbon_vs_depth_by_biome.png", dpi=300)
     plt.close()
 
-    # 3. Mean carbon across depth bins by biome.
-    depth_bins = [-np.inf, 5, 10, 20, 50, 100, np.inf]
-    depth_labels = ["≤5", "5–10", "10–20", "20–50", "50–100", ">100"]
-    plot_df = df.copy()
-    plot_df["depth_group_cm"] = pd.cut(
-        plot_df[DEPTH], bins=depth_bins, labels=depth_labels
-    )
-    plot_df = plot_df.dropna(subset=["depth_group_cm"])
-
+    # 3. Raw microbial carbon versus sampling depth midpoint.
+    # The y-axis is inverted so deeper soil samples appear lower on the graph.
     plt.figure(figsize=(13, 7))
-    sns.pointplot(
-        data=plot_df,
-        x="depth_group_cm",
-        y="log_carbon",
+    sns.scatterplot(
+        data=df,
+        x=CARBON,
+        y=DEPTH,
         hue=BIOME,
-        errorbar="ci",
-        dodge=True,
+        alpha=0.6,
+        s=55,
     )
-    plt.xlabel("Sampling depth midpoint (cm)")
-    plt.ylabel("Mean log(1 + microbial biomass carbon)")
-    plt.title("Biome Patterns Across Sampling Depth Groups")
+    plt.xlabel("Soil microbial biomass carbon (mmol kg⁻¹)")
+    plt.ylabel("Sampling depth midpoint (cm)")
+    plt.title("Soil Microbial Biomass Carbon and Sampling Depth")
+    # Zoom in on the 0–20 cm range, where most observations occur.
+    # Reversing the limits keeps 0 cm at the top and 20 cm at the bottom.
+    plt.ylim(20, 0)
     plt.legend(title="Biome", bbox_to_anchor=(1.02, 1), loc="upper left")
     plt.tight_layout()
-    plt.savefig(output_dir / "biome_depth_interaction_plot.png", dpi=300)
+    plt.savefig(output_dir / "carbon_vs_depth_midpoint.png", dpi=300)
     plt.close()
 
 
