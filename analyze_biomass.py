@@ -196,6 +196,68 @@ def fit_model(df: pd.DataFrame, output_dir: Path) -> None:
         output_dir / "primary_model_coefficients.csv"
     )
 
+    # Save the main statistical values for every model term.
+    confidence_intervals = primary_model.conf_int()
+    primary_statistics = pd.DataFrame(
+        {
+            "coefficient": primary_model.params,
+            "standard_error": primary_model.bse,
+            "t_value": primary_model.tvalues,
+            "p_value": primary_model.pvalues,
+            "ci_lower_95_percent": confidence_intervals[0],
+            "ci_upper_95_percent": confidence_intervals[1],
+        }
+    )
+    primary_statistics.to_csv(
+        output_dir / "primary_model_statistics.csv"
+    )
+
+    # Save overall model-fit values separately because they describe the
+    # entire model rather than one specific coefficient.
+    model_fit_statistics = pd.DataFrame(
+        {
+            "value": [
+                len(df),
+                primary_model.rsquared,
+                primary_model.rsquared_adj,
+                primary_model.aic,
+                primary_model.bic,
+            ]
+        },
+        index=[
+            "observations",
+            "r_squared",
+            "adjusted_r_squared",
+            "aic",
+            "bic",
+        ],
+    )
+    model_fit_statistics.to_csv(
+        output_dir / "model_fit_statistics.csv"
+    )
+
+    # Create a residual plot in the original carbon units. The model is fit
+    # using log_carbon, so convert both observed and predicted values back to
+    # mmol kg-1 before calculating these raw-scale residuals.
+    observed_carbon = np.expm1(df["log_carbon"])
+    predicted_carbon = np.expm1(primary_model.fittedvalues)
+    raw_residuals = observed_carbon - predicted_carbon
+
+    plt.figure(figsize=(9, 6))
+    plt.scatter(
+        predicted_carbon,
+        raw_residuals,
+        alpha=0.5,
+        edgecolors="none",
+    )
+    plt.axhline(y=0, color="red", linestyle="--", linewidth=1.5)
+    plt.xlabel("Predicted soil microbial biomass carbon (mmol kg⁻¹)")
+    plt.ylabel("Residual carbon (mmol kg⁻¹)")
+    plt.title("Primary Model Residuals in Original Carbon Units")
+    plt.tight_layout()
+    plt.savefig(output_dir / "primary_model_residuals_raw_units.png", dpi=300)
+    plt.close()
+
     formulas_text = [
         "Primary research-question model",
         "===============================",

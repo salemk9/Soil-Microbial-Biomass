@@ -4,7 +4,7 @@ Dep. Variable:             log_carbon   R-squared:                       0.348
 Model:                            OLS   Adj. R-squared:                  0.341
 Method:                 Least Squares   F-statistic:                     60.71
 Date:                Sun, 06 Dec 2026   Prob (F-statistic):          9.16e-262
-Time:                        04:58:11   Log-Likelihood:                -3422.6
+Time:                        05:39:56   Log-Likelihood:                -3422.6
 No. Observations:                2743   AIC:                             6903.
 Df Residuals:                    2714   BIC:                             7075.
 Df Model:                          28                                         
