@@ -1,0 +1,4 @@
+selection_reason,Biome,observations,mean_carbon,median_carbon,standard_deviation,minimum,maximum,absolute_difference_from_overall_mean,overall_mean_carbon,overall_median_carbon
+highest_boxplot_median_smbc,Tundra,21,476.70809523809527,379.2,346.0554009637625,108.3,1158.33,420.535492856186,56.17260238190923,27.49
+closest_group_mean_to_overall_mean_smbc,Tropical/Subtropical Forest,196,54.03126700683673,27.985,124.7375733515892,2.23,1459.92,2.141335375072501,56.17260238190923,27.49
+lowest_boxplot_median_smbc,Desert,118,26.918813559296613,5.5083333334999995,83.91878897581677,0.04,459.7,29.253788822612616,56.17260238190923,27.49

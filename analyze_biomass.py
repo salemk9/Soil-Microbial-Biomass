@@ -16,6 +16,7 @@ Example:
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
 
 import matplotlib
@@ -33,6 +34,12 @@ CARBON = "Soil_microbial_biomass_carbon"
 BIOME = "Biome"
 DEPTH = "Depth_midpoint_cm"
 METHOD = "Method"
+
+
+def filename_safe(text: str) -> str:
+    """Convert a biome name into a safe filename."""
+    text = re.sub(r"[^a-zA-Z0-9]+", "_", text.strip().lower())
+    return text.strip("_")
 
 
 def load_and_prepare_data(input_path: Path) -> pd.DataFrame:
@@ -74,8 +81,48 @@ def load_and_prepare_data(input_path: Path) -> pd.DataFrame:
     return df
 
 
-def save_summaries(df: pd.DataFrame, output_dir: Path) -> None:
-    """Save counts and descriptive statistics."""
+def select_focus_biomes(df: pd.DataFrame) -> tuple[list[str], pd.DataFrame]:
+    """Select focus biomes using the box plot median and overall mean.
+
+    The box plot's center line is the median, so the highest and lowest
+    biomes are selected by median. The closest-to-average biome is selected
+    by comparing each biome mean with the overall dataset mean.
+    """
+    overall_mean = df[CARBON].mean()
+    overall_median = df[CARBON].median()
+    summary = df.groupby(BIOME)[CARBON].agg(
+        observations="count",
+        mean_carbon="mean",
+        median_carbon="median",
+        standard_deviation="std",
+        minimum="min",
+        maximum="max",
+    )
+    summary["absolute_difference_from_overall_mean"] = (
+        summary["mean_carbon"] - overall_mean
+    ).abs()
+
+    highest = summary["median_carbon"].idxmax()
+    lowest = summary["median_carbon"].idxmin()
+    remaining = summary.drop(index=[highest, lowest])
+    closest = remaining["absolute_difference_from_overall_mean"].idxmin()
+
+    selected = pd.DataFrame(
+        [
+            ["highest_boxplot_median_smbc", highest],
+            ["closest_group_mean_to_overall_mean_smbc", closest],
+            ["lowest_boxplot_median_smbc", lowest],
+        ],
+        columns=["selection_reason", BIOME],
+    )
+    selected = selected.merge(summary.reset_index(), on=BIOME, how="left")
+    selected["overall_mean_carbon"] = overall_mean
+    selected["overall_median_carbon"] = overall_median
+    return [highest, closest, lowest], selected
+
+
+def save_summaries(df: pd.DataFrame, output_dir: Path) -> list[str]:
+    """Save counts, descriptive statistics, and selected biomes."""
     biome_summary = (
         df.groupby(BIOME)[CARBON]
         .agg(
@@ -89,6 +136,9 @@ def save_summaries(df: pd.DataFrame, output_dir: Path) -> None:
         .sort_values("median_carbon", ascending=False)
     )
     biome_summary.to_csv(output_dir / "biome_summary.csv")
+
+    selected_biomes, selected_summary = select_focus_biomes(df)
+    selected_summary.to_csv(output_dir / "selected_biomes.csv", index=False)
 
     method_summary = None
     if METHOD in df.columns:
@@ -118,8 +168,14 @@ def save_summaries(df: pd.DataFrame, output_dir: Path) -> None:
     )
     grouped.to_csv(output_dir / "biome_depth_summary.csv")
 
+    print("\nSelected biomes based on box-plot medians and overall mean:")
+    print(selected_summary[["selection_reason", BIOME, "observations", "mean_carbon", "median_carbon"]].to_string(index=False))
+    return selected_biomes
 
-def save_plots(df: pd.DataFrame, output_dir: Path) -> None:
+
+def save_plots(
+    df: pd.DataFrame, output_dir: Path, selected_biomes: list[str]
+) -> None:
     """Create visualizations relevant to the research question."""
     sns.set_theme(style="whitegrid")
 
@@ -141,44 +197,30 @@ def save_plots(df: pd.DataFrame, output_dir: Path) -> None:
     plt.savefig(output_dir / "carbon_by_biome.png", dpi=300)
     plt.close()
 
-    # 2. Relationship between depth and carbon, separated by biome.
-    plt.figure(figsize=(12, 7))
-    sns.scatterplot(
-        data=df,
-        x=DEPTH,
-        y="log_carbon",
-        hue=BIOME,
-        alpha=0.55,
-    )
-    plt.xlabel("Sampling depth midpoint (cm)")
-    plt.ylabel("log(1 + microbial biomass carbon)")
-    plt.title("Microbial Biomass Carbon and Sampling Depth")
-    plt.legend(title="Biome", bbox_to_anchor=(1.02, 1), loc="upper left")
-    plt.tight_layout()
-    plt.savefig(output_dir / "carbon_vs_depth_by_biome.png", dpi=300)
-    plt.close()
-
-    # 3. Raw microbial carbon versus sampling depth midpoint.
-    # The y-axis is inverted so deeper soil samples appear lower on the graph.
-    plt.figure(figsize=(13, 7))
-    sns.scatterplot(
-        data=df,
-        x=CARBON,
-        y=DEPTH,
-        hue=BIOME,
-        alpha=0.6,
-        s=55,
-    )
-    plt.xlabel("Soil microbial biomass carbon (mmol kg⁻¹)")
-    plt.ylabel("Sampling depth midpoint (cm)")
-    plt.title("Soil Microbial Biomass Carbon and Sampling Depth")
-    # Zoom in on the 0–20 cm range, where most observations occur.
-    # Reversing the limits keeps 0 cm at the top and 20 cm at the bottom.
-    plt.ylim(20, 0)
-    plt.legend(title="Biome", bbox_to_anchor=(1.02, 1), loc="upper left")
-    plt.tight_layout()
-    plt.savefig(output_dir / "carbon_vs_depth_midpoint.png", dpi=300)
-    plt.close()
+    # 2. Create one separate raw-carbon/depth plot for each selected biome.
+    # The old all-biome depth plot is intentionally no longer generated.
+    for biome in selected_biomes:
+        biome_df = df[df[BIOME] == biome].copy()
+        plt.figure(figsize=(9, 7))
+        sns.scatterplot(
+            data=biome_df,
+            x=CARBON,
+            y=DEPTH,
+            color="#3274a1",
+            alpha=0.65,
+            s=55,
+        )
+        plt.xlabel("Soil microbial biomass carbon (mmol kg⁻¹)")
+        plt.ylabel("Sampling depth midpoint (cm)")
+        plt.title(f"{biome}: SMBC and Sampling Depth")
+        # Zoom in on the 0–20 cm range and place deeper soil lower.
+        plt.ylim(20, 0)
+        plt.tight_layout()
+        plt.savefig(
+            output_dir / f"depth_scatter_{filename_safe(biome)}.png",
+            dpi=300,
+        )
+        plt.close()
 
 
 def fit_model(df: pd.DataFrame, output_dir: Path) -> None:
@@ -326,8 +368,8 @@ def main() -> None:
 
     args.output.mkdir(parents=True, exist_ok=True)
     df = load_and_prepare_data(args.input)
-    save_summaries(df, args.output)
-    save_plots(df, args.output)
+    selected_biomes = save_summaries(df, args.output)
+    save_plots(df, args.output, selected_biomes)
     fit_model(df, args.output)
 
     print(f"\nAnalysis files saved to: {args.output}")
